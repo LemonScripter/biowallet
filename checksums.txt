@@ -1,6 +1,6 @@
-# BioWallet v37.5 — Canonical File Hashes
-# Date: 2026-11-26
-# Commit: 202fedb (SW biowallet-v116)
+# BioWallet v37.6 — Canonical File Hashes
+# Date: 2026-11-30
+# Commit: 5fe73f0 (SW biowallet-v117)
 # Verify: sha256sum -c checksums.txt
 #
 # Footer 'Build:' fingerprint (live) == HASHES.md Combined -> server authentic.
@@ -8,7 +8,7 @@
 # Blockchain anchor TX: see CONSTITUTION.md
 #
 # Downloadable air-gap single-file:
-bcbe64404d4e8b8375221fc38e006d8838e7dbe8b345207789de8ebb3ea10b0a *biowallet.html
+914c364c69dbd87a12d582da9dbe6dacc88f22a8c6a8163ab8c81f4d968b3899 *biowallet.html
 #
 df60de6e3a1adb7c89ad3bc20bdb9dd06d11994c4a9c109a0273ea9cdd80d84f *spec/biowallet.bio
 740f1ea4d8ebd020ade795a8a0caa0ae2f77026ccf0c935b3e5a55b7900c0e39 *src/core/causal_chain.js
@@ -24,9 +24,9 @@ fba25c166327dd7c53c95b4f6a01314f427865fe5b4d01a29aaf5d14114a1a28 *src/core/bio_c
 ba753a3d007295231a9e00e52b17cda9df43cd66b5213cfe7e3aff7cfb4e5a90 *src/core/swap.js
 11bcabfcb65cab904fbfdb9ccbdc8047f32a48f5fcd224e56d3eabf2a7d790cb *src/core/prices.js
 ffe9dcdd445553a7f6a1145abd94823fc26e4e3b3f6cd731e0bd89055a51bc1e *src/app/vault_worker.js
-a7c88d6835d8f2a25e8ede18f1f5c9a089da130b967c198a1851e3f557c061a3 *src/app/app.js
-5cba67e9fddf2f76e45b08cdb35d095f0c535c2aec5b6225c8cb2fb6945584fd *src/app/sw.js
-036ef3a4389ec5b27d4886da17b2fa181b916fdd086dbadf476542fb67598d04 *src/app/index.html
+32caf70e0dbe1dc3bff2b19aec27a736f33026fc80b9b9adbc19fb0d169144b5 *src/app/app.js
+850ad758f96cbc76dc9fcbf4f2e2adceca9ee13595d226d093ccd8cd109d822d *src/app/sw.js
+cb2c42119ca517b4b31a4fbde8bb7f7f736bb767cfcd84a4845bc62ec12dea30 *src/app/index.html
 01a20fc9525f86e8bd3b7b16c941fd24287e6410906c30507d24537181f731bf *recovery_tool.html
 8092420c33973ea23acfad3aa4fe58ee3b6e0af7fb6597f58f4ada55c925b5b0 *src/app/dapp-guide.html
 86bf498d2edad52823ff038c6a0c56747d04243e57f81205f90c4265cdbda7eb *src/app/dapp-guide.js
