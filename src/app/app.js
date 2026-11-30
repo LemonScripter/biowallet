@@ -6,8 +6,8 @@
  * Confirm overlay before every send.
  */
 
-const APP_VERSION = 'v37.6';                // alapértelmezett hálózat: Ethereum mainnet (ethereum.org feltétel), a választott hálózat megmarad
-const SW_CACHE_VERSION = 'biowallet-v117';  // KÖTELEZŐEN egyezzen a sw.js CACHE értékével
+const APP_VERSION = 'v37.7';                // adatvédelmi tájékoztató (privacy.html, HU+EN) + lábléc-link
+const SW_CACHE_VERSION = 'biowallet-v118';  // KÖTELEZŐEN egyezzen a sw.js CACHE értékével
 
 // Egyfájlos (air-gap) build: a build_single.py állítja be. Ilyenkor nincs szerver-oldali
 // /version.json, /app/sw.js és /app/*.js — ezekre nem szabad támaszkodni.
@@ -39,7 +39,7 @@ function _paperFromInput() {
   return null;
 }
 
-import { t, setLang, getLang, applyI18n, getInfoContent, getGuideHTML, tArr } from '../core/i18n.js?v=17';
+import { t, setLang, getLang, applyI18n, getInfoContent, getGuideHTML, tArr } from '../core/i18n.js?v=18';
 import { openCamera, enrollEmbedding, captureEmbedding, performLivenessChallenge } from '../core/bio_capture.js?v=13';
 import {
   WC_PROJECT_ID, initWC, wcPair, wcApprove, wcRejectProposal, wcEmitChainChanged,
@@ -678,6 +678,8 @@ async function showVersionHash() {
   // egy idegen szerver pedig az eredeti fájlokat kiszolgálva „helyes" értéket mutathatna.
   // A hitelesség itt a LETÖLTÖTT FÁJL SHA-256-ja a publikált checksums.txt-hez képest.
   if (SINGLE_FILE) {
+    // v37.7: a privacy.html a szerveren él; egyfájlos módban nincs mellette → link rejtve
+    document.getElementById('footer-links')?.remove();
     const footer = document.getElementById('app-footer');
     if (!footer) return;
     const el = document.createElement('div');

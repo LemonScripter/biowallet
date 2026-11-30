@@ -1,5 +1,5 @@
 // BioWallet ServiceWorker — offline cache (Phase C + WC2)
-const CACHE = 'biowallet-v117';
+const CACHE = 'biowallet-v118';
 
 // Kényszer-aktiválás: ha a főablak küldi, azonnal veszi át az irányítást
 self.addEventListener('message', e => {

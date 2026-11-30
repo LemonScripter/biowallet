@@ -96,6 +96,7 @@ const STRINGS = {
     'sss.lock.paper.label':  'Papír share (ha nincs regisztrált eszköz)',
     'sss.lock.paper.ph':     '64 vagy 66 karakter — pl. 3a9f…',
     'footer':             'BioWallet · DCC kauzális lánc · BCH-255 · AES-256-GCM · secp256k1',
+    'footer.privacy':     'Adatvédelem',
 
     /* ── Buy/Sell module ───────────────────────────────────────────── */
     'buy.btn':              'Kripto Vétel/Eladás',
@@ -485,6 +486,7 @@ const STRINGS = {
     'sss.lock.paper.label':  'Paper share (if no enrolled device)',
     'sss.lock.paper.ph':     '64 or 66 chars — e.g. 3a9f…',
     'footer':             'BioWallet · DCC causal chain · BCH-255 · AES-256-GCM · secp256k1',
+    'footer.privacy':     'Privacy',
 
     /* ── Buy/Sell module ───────────────────────────────────────────── */
     'buy.btn':              'Buy / Sell Crypto',

@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BioWallet — Privacy Policy</title>
+  <style>
+    :root {
+      --bg: #0d0d10; --card: #16161a; --border: #2a2a35;
+      --accent: #6c63ff; --ok: #4CAF50; --warn: #ffa502;
+      --text: #e8e8f0; --muted: #6b6b80;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: var(--bg); color: var(--text); font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-size: 0.9rem; line-height: 1.6; padding: 1rem; }
+    .wrap { max-width: 640px; margin: 0 auto; padding-bottom: 3rem; }
+    h1 { font-size: 1.3rem; font-weight: 700; background: linear-gradient(135deg, #6c63ff, #a78bfa); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 0.25rem; }
+    .subtitle { font-size: 0.78rem; color: var(--muted); margin-bottom: 1.5rem; }
+    h2 { font-size: 1rem; font-weight: 700; color: var(--accent); margin: 1.5rem 0 0.6rem; }
+    p, li { color: #b0b0c0; }
+    p { margin-bottom: 0.6rem; }
+    ul { margin: 0 0 0.6rem 1.2rem; }
+    li { margin-bottom: 0.3rem; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 1rem; margin-bottom: 0.75rem; }
+    .ok-box { background: #0d2b0d; border: 1px solid var(--ok); border-radius: 8px; padding: 0.6rem 0.8rem; font-size: 0.85rem; color: #80c080; margin: 0.5rem 0 1rem; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.8rem; margin-bottom: 0.6rem; }
+    th { text-align: left; color: var(--muted); font-weight: 600; padding: 0.4rem 0.5rem; border-bottom: 1px solid var(--border); }
+    td { padding: 0.4rem 0.5rem; border-bottom: 1px solid #1e1e24; vertical-align: top; color: #b0b0c0; }
+    td:first-child { color: #e8e8f0; width: 42%; }
+    td { overflow-wrap: anywhere; }
+    a { color: var(--accent); }
+    code { font-family: monospace; font-size: 0.82rem; background: #1e1e24; padding: 1px 5px; border-radius: 3px; }
+    #lang-btn { float: right; background: transparent; border: 1px solid var(--border); color: var(--muted); padding: 0.3rem 0.7rem; border-radius: 6px; cursor: pointer; font-size: 0.78rem; }
+    #lang-btn:hover { border-color: var(--accent); color: var(--accent); }
+    .lang-hu { display: none; }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <button id="lang-btn">HU</button>
+
+  <!-- ── ENGLISH ─────────────────────────────────────── -->
+  <div class="lang-en">
+    <h1>BioWallet — Privacy Policy</h1>
+    <p class="subtitle">Effective 30 November 2026 · applies to the web app at biowallet.metaspace.bio and to the single-file build</p>
+
+    <div class="ok-box">In short: we have no accounts and no database of users. Your keys, your face scan and your wallet files never reach us. Our web server keeps a standard access log for a short time, and the blockchain services your wallet talks to see your requests.</div>
+
+    <h2>What we never collect</h2>
+    <ul>
+      <li><strong>Keys and seed phrases.</strong> The vault key is derived and used inside your browser and discarded after each operation. Nothing key-related is sent to any server.</li>
+      <li><strong>Camera images and face data.</strong> Camera frames are processed in your browser's memory only and are never stored or transmitted. The helper data derived from your face (in your <code>.P.json</code> file) stays in the files you download.</li>
+      <li><strong>Your wallet files.</strong> <code>.biowallet</code> and <code>.P.json</code> are created on your device and saved by you. We never receive them.</li>
+      <li><strong>Accounts, e-mail addresses, names.</strong> There is no sign-up.</li>
+      <li><strong>Cookies, analytics, advertising, tracking.</strong> The app sets no cookies and loads no analytics or advertising scripts.</li>
+    </ul>
+
+    <h2>What stays on your device</h2>
+    <p>The browser's local storage holds the encrypted vault, the list of your wallets and addresses, your chosen network, custom networks and tokens, the language setting and the failed-attempt counter. This data never leaves your device; you can delete it by removing the site data in your browser. If you enable the device factor, a passkey is created by your device's platform authenticator; whether it is synced (e.g. to your Google or Apple account) depends on your device settings, not on us.</p>
+
+    <h2>What our web server sees</h2>
+    <div class="card">
+      <p>When you load the app from biowallet.metaspace.bio, our web server (nginx) writes a standard access log entry for each file request: <strong>IP address, date and time, requested file, HTTP status, referrer and browser user-agent</strong>. Wallet addresses, keys or any wallet activity are not part of these requests.</p>
+      <p>We use the log to keep the service running and secure and to count visits in aggregate (number of visitors per day/week/month). Log files are rotated automatically and deleted after <strong>at most 90 days</strong>. Legal basis: our legitimate interest in operating a secure service (GDPR Art. 6(1)(f)).</p>
+      <p>The server is a virtual machine on Google Cloud in Tokyo, Japan (Google acts as our hosting provider). Japan is covered by an EU adequacy decision. If you use the single-file build (<code>biowallet.html</code>) opened from your own disk, our server is not contacted at all.</p>
+    </div>
+
+    <h2>Third-party services your wallet talks to</h2>
+    <p>To show balances and send transactions, your browser connects <strong>directly</strong> to the services below. They receive your IP address and the data of the request (for example your public wallet address or a signed transaction) and handle it under their own privacy policies. We do not receive copies.</p>
+    <table>
+      <tr><th>Service</th><th>Purpose</th><th>When</th></tr>
+      <tr><td>Public RPC nodes (PublicNode, LlamaRPC, the official RPC of each network: Arbitrum, Base, Optimism, Polygon, BNB Chain, Avalanche; any custom RPC you add)</td><td>Balances, gas estimates, ENS names, sending transactions</td><td>Whenever the wallet is open</td></tr>
+      <tr><td>Blockscout</td><td>Transaction history</td><td>When history is shown</td></tr>
+      <tr><td>DefiLlama (coins.llama.fi)</td><td>USD prices of tokens</td><td>When balances are shown</td></tr>
+      <tr><td>ParaSwap</td><td>Swap quotes and swap transactions</td><td>Only if you use the swap</td></tr>
+      <tr><td>WalletConnect relay (Reown)</td><td>Encrypted messages between BioWallet and a dApp</td><td>Only if you connect a dApp</td></tr>
+      <tr><td>Block explorers (Etherscan, Arbiscan, Basescan, …)</td><td>Viewing a transaction</td><td>Only if you click a link</td></tr>
+    </table>
+    <p>Transactions you send are published on a public blockchain by design and cannot be deleted by anyone.</p>
+
+    <h2>Your rights</h2>
+    <p>Because we hold no account data, the only personal data we process is the short-lived server log described above. You may ask for access to, erasure of, or object to the processing of log entries related to your IP address, and you may lodge a complaint with a data protection authority — in Romania the ANSPDCP (<a href="https://www.dataprotection.ro" target="_blank" rel="noopener">dataprotection.ro</a>), or the authority of the EU country where you live. Contact: <a href="mailto:admin@metaspace.bio">admin@metaspace.bio</a>.</p>
+
+    <h2>Who we are</h2>
+    <p>BioWallet is developed and operated by Citrom Media Ltd., Rakoczi Ferenc 84, 535600 Odorheiu Secuiesc, Romania (data controller for the server log described above). Contact: <a href="mailto:admin@metaspace.bio">admin@metaspace.bio</a>. Source code: <a href="https://github.com/LemonScripter/biowallet" target="_blank" rel="noopener">github.com/LemonScripter/biowallet</a> — you can verify the claims above in the code.</p>
+
+    <h2>Changes</h2>
+    <p>If this policy changes, the new version will be published on this page with a new effective date; the history is in the public repository.</p>
+  </div>
+
+  <!-- ── MAGYAR ──────────────────────────────────────── -->
+  <div class="lang-hu">
+    <h1>BioWallet — Adatvédelmi tájékoztató</h1>
+    <p class="subtitle">Hatályos: 2026. november 30. · a biowallet.metaspace.bio webalkalmazásra és az egyfájlos változatra vonatkozik</p>
+
+    <div class="ok-box">Röviden: nincs fiók és nincs felhasználói adatbázis. A kulcsaid, az arcképed és a tárcafájljaid soha nem jutnak el hozzánk. A webszerverünk rövid ideig szabványos hozzáférési naplót vezet, és a blokklánc-szolgáltatások, amelyekhez a tárca kapcsolódik, látják a kéréseidet.</div>
+
+    <h2>Amit soha nem gyűjtünk</h2>
+    <ul>
+      <li><strong>Kulcsok és seed-szavak.</strong> A széf kulcsa a böngésződben áll elő, ott használódik, és minden művelet után törlődik. Kulccsal kapcsolatos adat semmilyen szerverre nem kerül.</li>
+      <li><strong>Kameraképek és arcadat.</strong> A kamera képkockáit csak a böngésző memóriája dolgozza fel, nem tároljuk és nem küldjük el. Az arcodból képzett segédadat (a <code>.P.json</code> fájlban) a letöltött fájljaidban marad.</li>
+      <li><strong>A tárcafájljaid.</strong> A <code>.biowallet</code> és a <code>.P.json</code> az eszközödön keletkezik, és te mented el. Hozzánk soha nem kerülnek.</li>
+      <li><strong>Fiók, e-mail-cím, név.</strong> Nincs regisztráció.</li>
+      <li><strong>Sütik, analitika, hirdetés, követés.</strong> Az alkalmazás nem használ sütit, és nem tölt be analitikai vagy hirdetési szkriptet.</li>
+    </ul>
+
+    <h2>Ami az eszközödön marad</h2>
+    <p>A böngésző helyi tárolója tartja a titkosított széfet, a tárcáid és címeid listáját, a választott hálózatot, az egyéni hálózatokat és tokeneket, a nyelvi beállítást és a sikertelen próbálkozások számlálóját. Ezek nem hagyják el az eszközt; a böngészőben a webhely adatainak törlésével eltávolíthatod őket. Ha bekapcsolod az eszköz-tényezőt, a passkey-t az eszközöd platform-hitelesítője hozza létre; hogy szinkronizálódik-e (pl. Google- vagy Apple-fiókba), az eszközöd beállításától függ, nem tőlünk.</p>
+
+    <h2>Amit a webszerverünk lát</h2>
+    <div class="card">
+      <p>Amikor az alkalmazást a biowallet.metaspace.bio címről töltöd be, a webszerverünk (nginx) minden fájlkérésről szabványos hozzáférési naplóbejegyzést ír: <strong>IP-cím, dátum és idő, a kért fájl, HTTP-állapot, hivatkozó oldal és a böngésző azonosítója</strong>. Tárcacím, kulcs vagy tárcaművelet ezekben a kérésekben nem szerepel.</p>
+      <p>A naplót a szolgáltatás működtetésére és biztonságára, valamint összesített látogatottság számolására használjuk (napi/heti/havi látogatószám). A naplófájlokat a rendszer automatikusan forgatja, és <strong>legfeljebb 90 nap</strong> után törli. Jogalap: a biztonságos szolgáltatás üzemeltetéséhez fűződő jogos érdekünk (GDPR 6. cikk (1) f)).</p>
+      <p>A szerver egy virtuális gép a Google Cloudon, Tokióban (Japán); a Google tárhelyszolgáltatóként működik közre. Japánra az EU megfelelőségi határozata vonatkozik. Ha az egyfájlos változatot (<code>biowallet.html</code>) a saját gépedről nyitod meg, a szerverünkhöz egyáltalán nem fordul.</p>
+    </div>
+
+    <h2>Külső szolgáltatások, amelyekhez a tárca kapcsolódik</h2>
+    <p>Az egyenlegek megjelenítéséhez és a tranzakciók küldéséhez a böngésződ <strong>közvetlenül</strong> az alábbi szolgáltatásokhoz kapcsolódik. Ezek megkapják az IP-címedet és a kérés adatait (például a nyilvános tárcacímedet vagy egy aláírt tranzakciót), és a saját adatvédelmi szabályaik szerint kezelik. Mi nem kapunk belőlük másolatot.</p>
+    <table>
+      <tr><th>Szolgáltatás</th><th>Cél</th><th>Mikor</th></tr>
+      <tr><td>Nyilvános RPC-csomópontok (PublicNode, LlamaRPC, az egyes hálózatok hivatalos RPC-je: Arbitrum, Base, Optimism, Polygon, BNB Chain, Avalanche; az általad felvett egyéni RPC)</td><td>Egyenleg, gázbecslés, ENS-nevek, tranzakció küldése</td><td>Amíg a tárca nyitva van</td></tr>
+      <tr><td>Blockscout</td><td>Tranzakciós előzmények</td><td>Az előzmények megjelenítésekor</td></tr>
+      <tr><td>DefiLlama (coins.llama.fi)</td><td>Tokenek USD-árfolyama</td><td>Az egyenlegek megjelenítésekor</td></tr>
+      <tr><td>ParaSwap</td><td>Csere-ajánlat és csere-tranzakció</td><td>Csak ha használod a cserét</td></tr>
+      <tr><td>WalletConnect relay (Reown)</td><td>Titkosított üzenetek a BioWallet és egy dApp között</td><td>Csak ha dAppot kapcsolsz</td></tr>
+      <tr><td>Blokk-böngészők (Etherscan, Arbiscan, Basescan, …)</td><td>Egy tranzakció megtekintése</td><td>Csak ha linkre kattintasz</td></tr>
+    </table>
+    <p>Az elküldött tranzakciók a működésükből adódóan nyilvános blokkláncra kerülnek, és onnan senki nem törölheti őket.</p>
+
+    <h2>Jogaid</h2>
+    <p>Mivel fiókadatot nem tárolunk, az egyetlen személyes adat, amelyet kezelünk, a fent leírt rövid életű szervernapló. Kérheted az IP-címedhez tartozó naplóbejegyzésekhez való hozzáférést, azok törlését, illetve tiltakozhatsz a kezelésük ellen, és panaszt tehetsz adatvédelmi hatóságnál — Romániában az ANSPDCP-nél (<a href="https://www.dataprotection.ro" target="_blank" rel="noopener">dataprotection.ro</a>), vagy annak az EU-tagállamnak a hatóságánál, ahol élsz. Kapcsolat: <a href="mailto:admin@metaspace.bio">admin@metaspace.bio</a>.</p>
+
+    <h2>Kik vagyunk</h2>
+    <p>A BioWalletet a Citrom Media Ltd. (Rakoczi Ferenc 84, 535600 Odorheiu Secuiesc / Székelyudvarhely, Románia) fejleszti és üzemelteti; a fent leírt szervernapló adatkezelője. Kapcsolat: <a href="mailto:admin@metaspace.bio">admin@metaspace.bio</a>. Forráskód: <a href="https://github.com/LemonScripter/biowallet" target="_blank" rel="noopener">github.com/LemonScripter/biowallet</a> — a fenti állítások a kódban ellenőrizhetők.</p>
+
+    <h2>Változások</h2>
+    <p>Ha a tájékoztató változik, az új változat ezen az oldalon jelenik meg új hatálybalépési dátummal; az előzmények a nyilvános repóban követhetők.</p>
+  </div>
+</div>
+<script src="dapp-guide.js"></script>
+</body>
+</html>
