@@ -6,8 +6,8 @@
  * Confirm overlay before every send.
  */
 
-const APP_VERSION = 'v37.5';                // domainfüggetlen egyfájlos build (F2): nincs hamis fingerprint, eszköz-tényező csak a saját rpId-n
-const SW_CACHE_VERSION = 'biowallet-v116';  // KÖTELEZŐEN egyezzen a sw.js CACHE értékével
+const APP_VERSION = 'v37.6';                // alapértelmezett hálózat: Ethereum mainnet (ethereum.org feltétel), a választott hálózat megmarad
+const SW_CACHE_VERSION = 'biowallet-v117';  // KÖTELEZŐEN egyezzen a sw.js CACHE értékével
 
 // Egyfájlos (air-gap) build: a build_single.py állítja be. Ilyenkor nincs szerver-oldali
 // /version.json, /app/sw.js és /app/*.js — ezekre nem szabad támaszkodni.
@@ -383,7 +383,10 @@ const dots = [0,1,2,3,4].map(i => document.getElementById(`dot-${i}`));
 // ── State ─────────────────────────────────────────────────────────────────
 let stream            = null;
 let timerID           = null;
-let currentNetwork    = BUILTIN_NETWORKS.find(n => n.key === 'sepolia');
+// v37.6: alapértelmezett hálózat = Ethereum mainnet (ethereum.org listázási feltétel);
+// a felhasználó választása megmarad (biowallet_network = chainId), lásd _restoreNetwork().
+const NETWORK_KEY       = 'biowallet_network';
+let currentNetwork    = BUILTIN_NETWORKS.find(n => n.key === 'mainnet');
 let vaultReady        = false;
 let ensResolved       = null;
 let inCooldown        = false;
@@ -480,6 +483,8 @@ function _refreshDynamicLabels() {
 
   // A kamera alapból KI van: a scan indításakor kapcsol be (_ensureCameraForScan),
   // a scan végén kikapcsol (setScanning(false) → _stopCamera).
+
+  _restoreNetwork();          // v37.6: mentett hálózat, különben Ethereum mainnet
 
   const stored = localStorage.getItem('biowallet_meta');
   _walletsMigrate();          // v35.2: single-wallet → multi-wallet index migration
@@ -2993,8 +2998,8 @@ async function handleWCSwitchChain(topic, id, { chainId: hexChain }) {
     return;
   }
   currentNetwork = match;
-  btnNetwork.textContent = currentNetwork.name;
-  btnNetwork.classList.toggle('mainnet', !currentNetwork.testnet);
+  _showNetworkBadge();
+  _saveNetwork();
   selectedToken = null; updateTokenSelector();   // FIX (v37.3): token-választó + SEND gomb frissítése WC-lánc-váltáskor
   await wcRespondOk(topic, id, null);
   await wcEmitChainChanged(topic, currentNetwork.chainId);
@@ -3028,8 +3033,8 @@ async function handleWCAddChain(topic, id, chainParams) {
   if (existing) {
     // Chain already known — just switch
     currentNetwork = existing;
-    btnNetwork.textContent = currentNetwork.name;
-    btnNetwork.classList.toggle('mainnet', !currentNetwork.testnet);
+    _showNetworkBadge();
+    _saveNetwork();
     selectedToken = null; updateTokenSelector();   // FIX (v37.3): token-választó + SEND gomb frissítése WC-lánc-váltáskor
     await wcRespondOk(topic, id, null);
     await wcEmitChainChanged(topic, currentNetwork.chainId);
@@ -3058,8 +3063,8 @@ async function handleWCAddChain(topic, id, chainParams) {
   };
   saveCustomNetwork(net);
   currentNetwork = net;
-  btnNetwork.textContent = currentNetwork.name;
-  btnNetwork.classList.toggle('mainnet', !currentNetwork.testnet);
+  _showNetworkBadge();
+  _saveNetwork();
   await wcRespondOk(topic, id, null);
   await wcEmitChainChanged(topic, currentNetwork.chainId);
   setMsg(t('msg.wc.chain.added', { name: net.name }), 'ok');
@@ -4200,7 +4205,7 @@ function showNetworkModal() {
         e.stopPropagation();
         if (!confirm(t('net.delete.confirm', { name: net.name }))) return;
         deleteCustomNetwork(net.chainId);
-        if (currentNetwork.chainId === net.chainId) _switchNetwork(BUILTIN_NETWORKS.find(n => n.key === 'sepolia'));
+        if (currentNetwork.chainId === net.chainId) _switchNetwork(BUILTIN_NETWORKS.find(n => n.key === 'mainnet'));
         ov.remove();
       });
       row.appendChild(del);
@@ -4221,10 +4226,28 @@ function showNetworkModal() {
   ov.addEventListener('click', e => { if (e.target === ov) ov.remove(); });
 }
 
-function _switchNetwork(net) {
-  currentNetwork = net;
+function _showNetworkBadge() {
   btnNetwork.textContent = currentNetwork.name;
   btnNetwork.classList.toggle('mainnet', !currentNetwork.testnet);
+}
+
+function _saveNetwork() {
+  try { localStorage.setItem(NETWORK_KEY, String(currentNetwork.chainId)); } catch {}
+}
+
+// v37.6: induláskor a legutóbb választott hálózat; ismeretlen/hiányzó → Ethereum mainnet.
+function _restoreNetwork() {
+  let saved = null;
+  try { saved = parseInt(localStorage.getItem(NETWORK_KEY) ?? '', 10); } catch {}
+  const net = Number.isFinite(saved) ? getAllNetworks().find(n => n.chainId === saved) : null;
+  if (net) currentNetwork = net;
+  _showNetworkBadge();
+}
+
+function _switchNetwork(net) {
+  currentNetwork = net;
+  _showNetworkBadge();
+  _saveNetwork();
   selectedToken = null;   // FIX (v37.3): másik láncon a korábbi token érvénytelen → natívra váltunk
   updateTokenSelector();
   if (vaultReady) {
