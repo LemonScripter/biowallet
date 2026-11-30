@@ -6,8 +6,8 @@
  * Confirm overlay before every send.
  */
 
-const APP_VERSION = 'v37.7';                // adatvédelmi tájékoztató (privacy.html, HU+EN) + lábléc-link
-const SW_CACHE_VERSION = 'biowallet-v118';  // KÖTELEZŐEN egyezzen a sw.js CACHE értékével
+const APP_VERSION = 'v37.8';                // súgó: Zenodo concept DOI (20517347, mindig a legújabb verzió)
+const SW_CACHE_VERSION = 'biowallet-v119';  // KÖTELEZŐEN egyezzen a sw.js CACHE értékével
 
 // Egyfájlos (air-gap) build: a build_single.py állítja be. Ilyenkor nincs szerver-oldali
 // /version.json, /app/sw.js és /app/*.js — ezekre nem szabad támaszkodni.
@@ -39,7 +39,7 @@ function _paperFromInput() {
   return null;
 }
 
-import { t, setLang, getLang, applyI18n, getInfoContent, getGuideHTML, tArr } from '../core/i18n.js?v=18';
+import { t, setLang, getLang, applyI18n, getInfoContent, getGuideHTML, tArr } from '../core/i18n.js?v=19';
 import { openCamera, enrollEmbedding, captureEmbedding, performLivenessChallenge } from '../core/bio_capture.js?v=13';
 import {
   WC_PROJECT_ID, initWC, wcPair, wcApprove, wcRejectProposal, wcEmitChainChanged,

@@ -210,8 +210,8 @@ tamper-evident against root.
 
 | Component | Formal verification | Manual audit | Penetration test |
 |---|---|---|---|
-| DCC protocol + invariants | ✅ 71/71 Z3 PASS (DCC, BCH, SSS, liveness, TX, session, worker) · [DOI 10.5281/zenodo.20517348](https://doi.org/10.5281/zenodo.20517348) | ✅ Internal | — |
-| GF(2⁸) SSS arithmetic | ✅ 13/13 PASS, 196 608 exhaustive cases · [DOI 10.5281/zenodo.20517348](https://doi.org/10.5281/zenodo.20517348) | ✅ Internal | — |
+| DCC protocol + invariants | ✅ 71/71 Z3 PASS (DCC, BCH, SSS, liveness, TX, session, worker) · [DOI 10.5281/zenodo.20517347](https://doi.org/10.5281/zenodo.20517347) | ✅ Internal | — |
+| GF(2⁸) SSS arithmetic | ✅ 13/13 PASS, 196 608 exhaustive cases · [DOI 10.5281/zenodo.20517347](https://doi.org/10.5281/zenodo.20517347) | ✅ Internal | — |
 | Vault encryption (AES-256-GCM) | Standard algorithm | ✅ Internal | — |
 | Genesis HMAC (v35+) | HMAC-SHA256 via WebCrypto HKDF | ✅ Internal | — |
 | BIP39/BIP44 key derivation | Standard — matches MetaMask derivation | ✅ Internal | — |
