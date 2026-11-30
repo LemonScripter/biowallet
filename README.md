@@ -20,7 +20,7 @@
   <img src="https://img.shields.io/badge/CDN%20dependencies-zero-blue" alt="No CDN" />
   <a href="THREAT_MODEL.md"><img src="https://img.shields.io/badge/threat%20model-published-informational" alt="Threat model" /></a>
   <a href="build_single.py"><img src="https://img.shields.io/badge/single--file%20build-from%20source-informational" alt="Single-file build from source" /></a>
-  <a href="https://doi.org/10.5281/zenodo.20517348"><img src="https://img.shields.io/badge/DOI-10.5281%2Fzenodo.20517348-blue" alt="DOI" /></a>
+  <a href="https://doi.org/10.5281/zenodo.20517347"><img src="https://img.shields.io/badge/DOI-10.5281%2Fzenodo.20517347-blue" alt="DOI" /></a>
 </p>
 
 ---
@@ -47,7 +47,7 @@ Most wallets tell you they are secure. BioWallet shows you the proof.
 | Vault cannot open without a fresh biometric token | Token TTL = 30 s, single-use, Z3-verified | [DCC-1, DCC-2](tests/verify_biowallet.py) |
 | Cross-device open requires face + PIN | v3 vault: `PBKDF2(face_R ‖ PIN, salt, 300k)` — wrong PIN = wrong key, indistinguishable from wrong face | [src/core/vault.js](src/core/vault.js) |
 | Enrolled device opens without PIN | WebAuthn PRF: `HKDF(face_R ‖ device_prf, salt)` — device factor is additional, not instead of biometric | [src/core/vault.js](src/core/vault.js) |
-| Shamir GF(2⁸) arithmetic is provably correct | Z3 BitVec, 196 608 exhaustive cases verified | [tests/verify_sss_gf256.py](tests/verify_sss_gf256.py) · [DOI 10.5281/zenodo.20517348](https://doi.org/10.5281/zenodo.20517348) |
+| Shamir GF(2⁸) arithmetic is provably correct | Z3 BitVec, 196 608 exhaustive cases verified | [tests/verify_sss_gf256.py](tests/verify_sss_gf256.py) · [DOI 10.5281/zenodo.20517347](https://doi.org/10.5281/zenodo.20517347) |
 | No third-party code fetched at runtime | All vendors bundled locally, SHA-256 build fingerprint, SRI integrity attributes | [src/vendor/](src/vendor/) |
 | No XSS via dApp metadata | All WalletConnect-provided strings (dApp name, symbol, image URL, chain name) HTML-escaped via `h()` before DOM injection; `javascript:` URIs blocked in image sources | [src/app/app.js](src/app/app.js) |
 | Offline recovery without exposing the seed | Two-step paper formula — P value never enters the app | [recovery\_tool.html](recovery_tool.html) |
@@ -182,6 +182,7 @@ Full analysis with data tables and bar charts: <a href="https://biowallet.metasp
 | v37.5 (SW v116) | **Domain-independent single-file build:** in single-file mode no update check, no service worker and no requests to our server; the footer no longer shows a server-derived fingerprint (meaningless off-origin) but explains how to verify the file's SHA-256 against the published `checksums.txt`. **Device factor** is used only on the host it was enrolled on — elsewhere the app asks for the paper code *before* the scan (66-char CRC codes accepted in the pre-check). **User guide:** authenticity = the published hash (GitHub Releases + Zenodo), not the domain; no absolute links to our domain. **Swap fee recipient** changed to `0x1B6aa94C507763190DEb5057E6B81e42c2363106` (0.15%, unchanged rate) |
 | v37.6 (SW v117) | **Default network: Ethereum Mainnet** (was Sepolia). The selected network is remembered across reloads; an unknown or deleted network falls back to Ethereum. To test with free test ETH, switch to Sepolia in the network menu. |
 | v37.7 (SW v118) | **Privacy policy** ([privacy.html](privacy.html), English + Hungarian), linked from the app footer: no accounts, keys, face data or cookies are collected; the web server keeps a standard access log for at most 90 days; the third-party services the wallet talks to (RPC nodes, Blockscout, DefiLlama, ParaSwap, WalletConnect relay) are listed. |
+| v37.8 (SW v119) | **DOI links** in the in-app guide, README and SECURITY.md now point to the Zenodo **concept DOI** [10.5281/zenodo.20517347](https://doi.org/10.5281/zenodo.20517347), which always resolves to the latest archived release (previously the first version's DOI). |
 
 ---
 
@@ -265,7 +266,7 @@ python tests/verify_sss_gf256.py
 
 Both scripts are self-contained and produce human-readable PASS/FAIL output for every property.
 
-**Citable archive:** [DOI 10.5281/zenodo.20517348](https://doi.org/10.5281/zenodo.20517348)
+**Citable archive:** [DOI 10.5281/zenodo.20517347](https://doi.org/10.5281/zenodo.20517347)
 
 ---
 

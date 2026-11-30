@@ -1,6 +1,6 @@
-# BioWallet v37.7 — Canonical File Hashes
+# BioWallet v37.8 — Canonical File Hashes
 # Date: 2026-11-30
-# Commit: 18de468 (SW biowallet-v118)
+# Commit: 3b4a73f (SW biowallet-v119)
 # Verify: sha256sum -c checksums.txt
 #
 # Footer 'Build:' fingerprint (live) == HASHES.md Combined -> server authentic.
@@ -8,7 +8,7 @@
 # Blockchain anchor TX: see CONSTITUTION.md
 #
 # Downloadable air-gap single-file:
-69b07a5adad91a06b41e06c67aae6c9f08b63c00e915c78bcac526f131ee47a1 *biowallet.html
+f8f4336d82670999b021cbf5f7355b92cd8cdf9ddd51235df863c1017fae4906 *biowallet.html
 #
 df60de6e3a1adb7c89ad3bc20bdb9dd06d11994c4a9c109a0273ea9cdd80d84f *spec/biowallet.bio
 740f1ea4d8ebd020ade795a8a0caa0ae2f77026ccf0c935b3e5a55b7900c0e39 *src/core/causal_chain.js
@@ -20,13 +20,13 @@ dae76b4d4e7232481fc534cf44eb6e46cc1c43d872aaadefb558709e9ab0d833 *src/core/recov
 fba25c166327dd7c53c95b4f6a01314f427865fe5b4d01a29aaf5d14114a1a28 *src/core/bio_capture.js
 8425955917148900654aba99d4feddfde4e3a494e0bf9f84e25e38755511face *src/core/rpc.js
 77376c8a7258b81286414f289f10b0ac6ed12076d65ec1e64bc9a146904ee138 *src/core/wc2.js
-c5a5420285898921c7276719cf404c584b910224238f25f461f0d050963486b6 *src/core/i18n.js
+186c8f1d9aabdccb8dbed5ad5e9588128be6b59b664bb1e15c3e026d4b00a1ab *src/core/i18n.js
 ba753a3d007295231a9e00e52b17cda9df43cd66b5213cfe7e3aff7cfb4e5a90 *src/core/swap.js
 11bcabfcb65cab904fbfdb9ccbdc8047f32a48f5fcd224e56d3eabf2a7d790cb *src/core/prices.js
 ffe9dcdd445553a7f6a1145abd94823fc26e4e3b3f6cd731e0bd89055a51bc1e *src/app/vault_worker.js
-51e4947c751af0cd90080922b17c08286b05467817a1ad2235c999bd3c3b7a50 *src/app/app.js
-b514d747b5b1cb9156eff73e50d82f5266917954ad2024a2db428976f31f00f2 *src/app/sw.js
-e21fe892b661152c1c215638fd94b6b20b3296fa2b01f542de75742dad2357c7 *src/app/index.html
+d6cc64dae7718c8ce7f3eb01db76b00568d59831907524925af1f8ea5dc62e98 *src/app/app.js
+d25156819de33ad6e848a50faf1fbfb92e06e7dc4f91751466fb019d578038d7 *src/app/sw.js
+d66abc928b7f693b83972a35161f4b0655e23d5ff4f26abc171df8ec9ff88a9e *src/app/index.html
 01a20fc9525f86e8bd3b7b16c941fd24287e6410906c30507d24537181f731bf *recovery_tool.html
 8092420c33973ea23acfad3aa4fe58ee3b6e0af7fb6597f58f4ada55c925b5b0 *src/app/dapp-guide.html
 86bf498d2edad52823ff038c6a0c56747d04243e57f81205f90c4265cdbda7eb *src/app/dapp-guide.js
