@@ -15,6 +15,8 @@ OUT_FILE   = os.path.join(SCRIPT_DIR, 'biowallet.html')
 def main():
     print('BioWallet 9.2a — Single-file build\n')
 
+    _check_esbuild()
+
     tmp = tempfile.mkdtemp(prefix='bw_build_')
     print(f'[1] Temp dir: {tmp}')
     try:
@@ -47,9 +49,34 @@ def _copy_stripped(src_dir, dst_dir):
 
 
 # ── esbuild helper ────────────────────────────────────────────────────────────
+# A reprodukálható buildhez a package.json-ban rögzített esbuild-verzió kell
+# (npm ci telepíti a package-lock.json szerint). A --no-install miatt az npx
+# soha nem tölt le más verziót; eltérésnél a build el sem indul.
+
+def _check_esbuild():
+    with open(os.path.join(SCRIPT_DIR, 'package.json'), encoding='utf-8') as f:
+        pinned = json.load(f)['devDependencies']['esbuild']
+    local_pkg = os.path.join(SCRIPT_DIR, 'node_modules', 'esbuild', 'package.json')
+    local = None
+    if os.path.isfile(local_pkg):
+        with open(local_pkg, encoding='utf-8') as f:
+            local = json.load(f).get('version')
+    r = subprocess.run(
+        'npx --no-install esbuild --version',
+        capture_output=True, text=True, cwd=SCRIPT_DIR, shell=True,
+    )
+    runs = r.stdout.strip() if r.returncode == 0 else None
+    if local != pinned or runs != pinned:
+        print(f'ERROR: esbuild {pinned} is required (package.json).')
+        print(f'  node_modules/esbuild: {local or "not installed"}')
+        print(f'  npx would run:        {runs or "nothing"}')
+        print('Run `npm ci` in the repository root first, then build again.')
+        sys.exit(1)
+    print(f'[0] esbuild {runs} (pinned in package.json)')
+
 
 def _esbuild(entry, outfile):
-    cmd = f'npx --yes esbuild "{entry}" --bundle --format=iife --minify --outfile="{outfile}"'
+    cmd = f'npx --no-install esbuild "{entry}" --bundle --format=iife --minify --outfile="{outfile}"'
     r = subprocess.run(
         cmd, capture_output=True, text=True, cwd=SCRIPT_DIR, shell=True,
     )

@@ -205,12 +205,13 @@ See [docs/cryptography.md](docs/cryptography.md) for the full cryptographic spec
 
 ## Air-gapped / offline use
 
-BioWallet can be built into a **single self-contained HTML file** with every asset inlined (`python build_single.py` in the repo root, ~12 MB).
+BioWallet can be built into a **single self-contained HTML file** with every asset inlined (`npm ci`, then `python build_single.py` in the repo root, ~12 MB).
 
 > **Status (v37.5):** the single-file build runs without our server and domain. Measured end-to-end on Chrome desktop opened as `file://` (camera, create, restore from files + paper code, send on Sepolia). Other browsers / Android not yet measured. Download it from the [GitHub release](https://github.com/LemonScripter/biowallet/releases) or build it from source, and always compare the SHA-256 against `checksums.txt`.
 
 ```bash
-python build_single.py
+npm ci                   # installs the pinned build tool (esbuild 0.28.0) from package-lock.json
+python build_single.py   # stops with an error if any other esbuild version would run
 sha256sum biowallet.html
 # Compare against the biowallet.html line in checksums.txt (same commit)
 ```
@@ -218,7 +219,7 @@ sha256sum biowallet.html
 | Property | Status |
 |----------|--------|
 | Contents | All JS, CSS, face-api models, ethers.js, WalletConnect inlined; no CDN, no telemetry |
-| Reproducible | Yes — the build is deterministic; the hash is listed in `checksums.txt` |
+| Reproducible | Yes — **measured**: in a fresh clone, `npm ci` + `python build_single.py` rebuilt the published v37.8 `biowallet.html` bit-for-bit (SHA-256 equal to `checksums.txt`; Windows, with and without `core.autocrlf`, 2026-12-07). The build tool is pinned in `package.json` / `package-lock.json`, and `build_single.py` refuses to run with any other esbuild version. Linux / macOS not yet measured |
 | Contacts our server | No — in single-file mode there is no update check (`/version.json`) and no service worker; only RPC / price / WalletConnect endpoints are contacted |
 | Served from `localhost` (Chrome desktop) | Loads, face models load, no requests to our server — **measured** |
 | Opened as `file://` (Chrome desktop) | Camera, create, restore (`.biowallet` + `.P.json` + paper code), send on Sepolia, offline recovery-tool link — **measured** (2026-11-26) |

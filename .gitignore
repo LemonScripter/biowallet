@@ -1,5 +1,4 @@
 node_modules/
-package-lock.json
 BioWallet_Backup_Pre_Phase9/
 *.tar.gz
 *.tar.bz2
